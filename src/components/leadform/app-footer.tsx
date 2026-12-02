@@ -1,141 +1,101 @@
+import { ArrowUpRight, Mail, MessageCircle, Phone } from 'lucide-react';
 import Image from 'next/image';
 import Link from 'next/link';
 
 import { leadform } from '@/data/leadform';
 import { site } from '@/data/site';
 
-/**
- * LeadForm's footer.
- *
- * Wrapped in `.section-dark`, which flips the theme tokens for everything
- * inside — so this uses the ordinary `foreground` / `muted-foreground` /
- * `border` classes. Reaching for `text-background` here would ask for black
- * on black.
- */
+const CONTACTS = [
+  { href: `mailto:${leadform.supportEmail}`, label: `Email ${leadform.displayName} support`, icon: Mail },
+  { href: leadform.whatsappUrl, label: `${leadform.displayName} on WhatsApp`, icon: MessageCircle },
+  { href: leadform.supportPhone.url, label: `Call ${leadform.supportPhone.display}`, icon: Phone },
+] as const;
 
-function LinkList({
-  title,
-  links,
-}: {
-  title: string;
-  links: readonly { readonly label: string; readonly href: string }[];
-}) {
-  return (
-    <div>
-      <h2 className="text-sm font-medium">{title}</h2>
-      <ul className="mt-4 space-y-3 text-sm text-muted-foreground">
-        {links.map((link) => (
-          <li key={link.label}>
-            <Link className="transition-colors hover:text-foreground" href={link.href}>
-              {link.label}
-            </Link>
-          </li>
-        ))}
-      </ul>
-    </div>
-  );
-}
-
-function MailIcon() {
-  return (
-    <svg className="mt-0.5 size-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-      <rect x="2.5" y="5" width="19" height="14" rx="2" />
-      <path d="m3 7 9 6 9-6" />
-    </svg>
-  );
-}
-
-function PhoneIcon() {
-  return (
-    <svg className="mt-0.5 size-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-      <path d="M6.5 3.5 9 3l1.8 4.4-2.1 1.2a12.5 12.5 0 0 0 5.7 5.7l1.2-2.1L20 14.5l-.5 2.5A2.5 2.5 0 0 1 17 19.5 14.5 14.5 0 0 1 4.5 7a2.5 2.5 0 0 1 2-3.5Z" />
-    </svg>
-  );
-}
-
-function ChatIcon() {
-  return (
-    <svg className="mt-0.5 size-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-      <path d="M4 6.5A3.5 3.5 0 0 1 7.5 3h9A3.5 3.5 0 0 1 20 6.5v6A3.5 3.5 0 0 1 16.5 16H12l-4.5 4v-4H7.5A3.5 3.5 0 0 1 4 12.5v-6Z" />
-    </svg>
-  );
-}
-
+/** LeadForm's footer: dark grid band, brand column and three link columns. */
 export function AppFooter() {
+  const { footer } = leadform;
+
   return (
-    <footer className="section-dark">
-      <div className="mx-auto max-w-6xl px-4 py-16 sm:px-6 lg:px-8">
-        <div className="grid gap-12 md:grid-cols-[1.4fr_1fr_1fr_1.3fr]">
-          <div>
-            <Link href={`/${leadform.slug}`} className="flex items-center gap-2.5">
-              <Image
-                src={leadform.icon}
-                alt=""
-                aria-hidden="true"
-                width={32}
-                height={32}
-                className="size-8 rounded-lg"
-              />
-              <span className="text-base font-semibold tracking-tight">{leadform.displayName}</span>
-            </Link>
-            <p className="mt-4 max-w-xs text-sm leading-relaxed text-muted-foreground">
-              {leadform.footer.description}
-            </p>
-          </div>
+    <footer className="lf-grid-dark relative overflow-hidden text-white">
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute -bottom-48 -left-32 size-[420px] rounded-full bg-[radial-gradient(closest-side,rgba(229,18,125,0.18),transparent)] blur-2xl"
+      />
 
-          <LinkList title="Product" links={leadform.footer.product} />
-          <LinkList title="Legal" links={leadform.footer.legal} />
-
-          <div>
-            <h2 className="text-sm font-medium">Get in Touch</h2>
-            <ul className="mt-4 space-y-3.5 text-sm text-muted-foreground">
-              <li className="flex items-start gap-2.5">
-                <MailIcon />
-                <span>
-                  Email:{' '}
-                  <a
-                    className="transition-colors hover:text-foreground"
-                    href={`mailto:${leadform.supportEmail}`}
-                  >
-                    {leadform.supportEmail}
-                  </a>
-                </span>
-              </li>
-              <li className="flex items-start gap-2.5">
-                <PhoneIcon />
-                <span>
-                  Phone:{' '}
-                  <a
-                    className="transition-colors hover:text-foreground"
-                    href={leadform.supportPhone.url}
-                  >
-                    {leadform.supportPhone.display}
-                  </a>
-                </span>
-              </li>
-              <li className="flex items-start gap-2.5">
-                <ChatIcon />
-                <span>Live Chat: Available inside the app</span>
-              </li>
-            </ul>
+      <div className="lf-container relative grid gap-12 py-16 lg:grid-cols-12 lg:gap-8 lg:py-20">
+        <div className="lg:col-span-5">
+          <Link href={`/${leadform.slug}`} className="inline-flex items-center gap-2.5">
+            <Image
+              src={leadform.icon}
+              alt=""
+              aria-hidden="true"
+              width={40}
+              height={40}
+              className="size-9 rounded-[10px]"
+            />
+            <span className="font-lf-title text-[19px] font-bold tracking-tight text-white">
+              {leadform.displayName}
+            </span>
+          </Link>
+          <p className="mt-6 max-w-sm text-[15px] leading-relaxed text-white/60">{footer.description}</p>
+          <div className="mt-7 flex items-center gap-3">
+            {CONTACTS.map(({ href, label, icon: Icon }) => (
+              <a
+                key={href}
+                href={href}
+                rel="noopener"
+                aria-label={label}
+                className="inline-flex size-11 items-center justify-center rounded-full border border-white/15 text-white/80 transition hover:border-lf-lilac hover:text-lf-lilac"
+              >
+                <Icon className="size-[18px]" />
+              </a>
+            ))}
           </div>
+          <p className="mt-5 text-[13.5px] text-white/45">{footer.liveChat}</p>
         </div>
 
-        <div className="mt-14 flex flex-col gap-3 border-t border-border pt-8 text-sm text-muted-foreground sm:flex-row sm:items-center sm:justify-between">
-          <p>
-            © {new Date().getFullYear()} {leadform.name} — built by{' '}
-            <Link className="transition-colors hover:text-foreground" href="/">
+        <div className="grid gap-10 sm:grid-cols-3 lg:col-span-7">
+          {footer.columns.map((column) => (
+            <div key={column.title}>
+              <h2 className="font-lf-title text-[15px] font-semibold text-white">{column.title}</h2>
+              <ul className="mt-5 space-y-3">
+                {column.links.map((link) => (
+                  <li key={link.label}>
+                    {link.href.startsWith('/') ? (
+                      <Link
+                        href={link.href}
+                        className="text-[14.5px] text-white/60 transition hover:text-white"
+                      >
+                        {link.label}
+                      </Link>
+                    ) : (
+                      <a
+                        href={link.href}
+                        rel="noopener"
+                        className="inline-flex items-center gap-1 text-[14.5px] text-white/60 transition hover:text-white"
+                      >
+                        {link.label}
+                        <ArrowUpRight className="size-3.5" />
+                      </a>
+                    )}
+                  </li>
+                ))}
+              </ul>
+            </div>
+          ))}
+        </div>
+      </div>
+
+      <div className="relative border-t border-white/10">
+        <div className="lf-container flex flex-col items-start justify-between gap-3 py-6 text-[13px] text-white/45 sm:flex-row sm:items-center">
+          <span>
+            © {new Date().getFullYear()} {leadform.name}, built by{' '}
+            <Link href="/" className="text-white/60 transition hover:text-white">
               {site.company}
             </Link>
             .
-          </p>
-          <a
-            className="transition-colors hover:text-foreground"
-            href={leadform.helpCenterUrl}
-            rel="noopener"
-          >
-            Help Center
-          </a>
+          </span>
+          <span>{leadform.tag} for Shopify</span>
         </div>
       </div>
     </footer>

@@ -32,7 +32,7 @@ export const apps: App[] = [
     icon: '/assets/images/apps/leadform-icon.png',
     appStoreUrl: 'https://apps.shopify.com/leadform-cod',
     accent: { from: '#A21CAF', to: '#E11D8F' },
-    listing: { rating: '4.8', reviews: 93, price: 'Free plan available' },
+    listing: { rating: '4.9', reviews: 95, price: 'Free plan available' },
     highlights: ['One-page COD checkout', 'Upsells & quantity offers', 'Pixels, Sheets & WhatsApp'],
   },
   {

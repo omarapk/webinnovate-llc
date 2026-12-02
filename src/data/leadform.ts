@@ -1,66 +1,310 @@
 /**
  * WEBI LeadForm — app landing content.
  *
- * Ported from the previous `config/apps/leadform.php`. Copy is kept as it was
- * written; only the structure changed, reorganised into the feature-per-section
- * rhythm the new page uses.
+ * Feature copy follows the app's Shopify App Store listing and its listing
+ * visuals, so the page never claims more than the listing does. Rating,
+ * review count and plans are the listing's figures: update them here when the
+ * listing changes. All copy lives in this one object so a second locale can be
+ * added as a sibling export.
  */
+
+const appStoreUrl = 'https://apps.shopify.com/leadform-cod';
+const helpCenterUrl = 'https://webinnovate-leadform.crisp.help/en/';
+const whatsappUrl = 'https://wa.me/18198070658';
+const affiliateUrl = 'https://platform.shoffi.app/signup/affiliate?app=Gl_aqvi4vT4';
 
 export const leadform = {
   slug: 'leadform',
   name: 'WEBI LeadForm',
   displayName: 'LeadForm',
-  tag: 'COD Order Form',
+  tag: 'COD Form & Upsells',
   icon: '/assets/images/apps/leadform-icon.png',
-  appStoreUrl: 'https://apps.shopify.com/leadform-cod',
-  helpCenterUrl: 'https://webinnovate-leadform.crisp.help/en/',
-  affiliateUrl: 'https://platform.shoffi.app/signup/affiliate?app=Gl_aqvi4vT4',
-  whatsappUrl: 'https://wa.me/18198070658',
+  appStoreUrl,
+  helpCenterUrl,
+  affiliateUrl,
+  whatsappUrl,
   supportEmail: 'support@webinnovate.dev',
   supportPhone: {
     display: '+1 (819) 807-0658',
     url: 'tel:+18198070658',
   },
 
-  accent: { from: '#A21CAF', to: '#E11D8F' },
+  accent: { from: '#E5127D', to: '#7C3AED' },
 
   listing: {
-    rating: '4.8',
-    reviews: 93,
+    rating: '4.9',
+    reviews: 95,
     price: 'Free plan available',
   },
 
   seo: {
-    title: 'LeadForm — Shopify COD Order Form with 10+ Apps in One',
+    title: 'LeadForm — COD Form & Upsells for Shopify',
     description:
-      'LeadForm is the all-in-one Shopify COD order form: one-click checkout, upsells & bundles, Google Sheets sync, WhatsApp recovery, multi-pixel tracking and fraud protection. Start your free trial.',
+      'LeadForm adds a 1-click cash on delivery form to your Shopify product pages, with bundles, quantity offers, upsells, phone OTP against fake orders, Google Sheets sync and multi-pixel tracking. Free plan available.',
+    imageAlt: 'LeadForm, the all-in-one COD form for Shopify: offers, upsells and fake order protection',
   },
 
-  nav: [
-    { label: 'Features', href: '#features' },
-    { label: 'Pricing', href: '#pricing' },
-    { label: 'Reviews', href: '#reviews' },
-    { label: 'FAQ', href: '#faq' },
-    { label: 'Affiliate', href: '#affiliate' },
-  ],
+  nav: {
+    links: [
+      { label: 'Features', href: '#features' },
+      { label: 'Protection', href: '#protection' },
+      { label: 'Demo', href: '#demo' },
+      { label: 'Pricing', href: '#pricing' },
+      { label: 'Reviews', href: '#reviews' },
+      { label: 'FAQ', href: '#faq' },
+    ],
+    cta: { label: 'Install on Shopify', href: appStoreUrl },
+    secondary: { label: 'Help center', href: helpCenterUrl },
+  },
 
   hero: {
-    badge: 'All-in-one COD order form for Shopify',
-    headline: 'Turn more visitors into COD orders',
-    headlineAccent: '10+ apps in one form',
-    description:
-      'Easily create a cash-on-delivery form that generates leads in a few clicks and lifts your conversion rate — upsells, pixels, Google Sheets and WhatsApp included.',
-    primaryCta: 'Start free trial',
-    secondaryCta: 'See how it works',
-    reassurance: 'Setup in minutes · No coding required',
+    badge: 'COD form & upsells for Shopify',
+    titleLine1: 'The COD form that',
+    rotating: ['sells more', 'stops fake orders', 'syncs to Sheets', 'tracks every sale'],
+    subtitle:
+      'LeadForm adds a 1-click cash on delivery form to your Shopify product pages. Bundles, quantity offers, upsells, phone OTP and Google Sheets sync are built in.',
+    ctaPrimary: { label: 'Install on Shopify', href: appStoreUrl },
+    ctaSecondary: { label: 'Watch the demo', href: '#demo' },
+    trust: 'Free plan available. Rated 4.9 out of 5 from 95 reviews on the Shopify App Store.',
   },
 
-  stats: [
-    { count: 10, suffix: 'k', label: 'Stores using LeadForm' },
-    { count: 20, suffix: '', label: 'Countries supported' },
-    { count: 30, suffix: '%', label: 'Higher conversion rate' },
-    { count: 10, suffix: 'M', label: 'COD orders processed' },
-  ],
+  /** Sample order shown in the hero phone and reused by the feature mockups. */
+  demo: {
+    product: { name: 'LeadForm Hoodie', note: 'Standard price', price: '$39.99' },
+    offers: [
+      { units: '1 Unit', price: '$39.99', was: null, save: null, popular: false },
+      { units: '2 Units', price: '$71.98', was: '$79.98', save: 'Save 10%', popular: true },
+      { units: '3 Units', price: '$95.98', was: '$119.97', save: 'Save 20%', popular: false },
+    ],
+    rewards: ['Free Shipping', 'Amount Off', 'Free Gift'],
+    crossSell: { name: 'Cap', price: '$14.99', was: '$19.99' },
+  },
+
+  integrations: {
+    label: 'Works with the tools your store already runs',
+    items: [
+      { name: 'Shopify', brand: 'shopify' },
+      { name: 'Google Sheets', brand: 'googlesheets' },
+      { name: 'WhatsApp', brand: 'whatsapp' },
+      { name: 'Meta Pixel', brand: 'meta' },
+      { name: 'TikTok', brand: 'tiktok' },
+      { name: 'Snapchat', brand: 'snapchat' },
+      { name: 'Google', brand: null },
+      { name: 'ChatGPT', brand: null },
+      { name: 'Claude', brand: null },
+      { name: 'FlashManager', brand: null },
+      { name: 'WEBI AI Landing Page Builder', brand: null },
+    ],
+  },
+
+  features: {
+    eyebrow: 'One form, every offer',
+    title: 'Sell more on every order',
+    subtitle:
+      'The form, the offers and the upsells live in one place, on your product page. Customers order in seconds, without an account.',
+    rows: [
+      {
+        id: 'form',
+        eyebrow: 'Order form',
+        title: 'A COD form shaped to your store',
+        text: 'Build the form your customers see. Choose the fields, the layout and the colors, then show it as a popup or embed it in the page.',
+        bullets: [
+          'Popup or embedded form mode',
+          'Drag-and-drop fields with advanced validations',
+          'Custom fields, text and images',
+          'Multiple forms in one store, each assigned to a product',
+        ],
+        mock: 'builder',
+      },
+      {
+        id: 'offers',
+        eyebrow: 'Offers',
+        title: 'Quantity offers, bundles and add to unlock',
+        text: 'Give customers a reason to add one more item before they confirm. Every offer shows inside the form, next to the total.',
+        bullets: [
+          'Quantity offers with a saving on each tier',
+          'Bundles that mix and match products in one offer',
+          'Add to unlock: free shipping, an amount off or a free gift',
+          'Frequently bought together, added in one tap',
+        ],
+        mock: 'offers',
+      },
+      {
+        id: 'upsells',
+        eyebrow: 'Upsells',
+        title: 'One-tick upsell, on-click upsell and downsell',
+        text: 'Three moments to raise your average order value, from the form to the confirmation.',
+        bullets: [
+          'One-tick upsell: an extra offer directly in the order form',
+          'On-click upsell: a special offer in a popup after the order',
+          'Downsell: an alternative deal if the upsell is declined',
+        ],
+        mock: 'upsell',
+      },
+    ],
+  },
+
+  protection: {
+    eyebrow: 'Fake order protection',
+    title: 'Keep only',
+    titleAccent: 'real orders',
+    subtitle:
+      'Filters and verifications that stop fake cash on delivery orders before they reach your delivery partner.',
+    rules: [
+      { id: 'ip', title: 'Block IP', text: 'Stop repeated fake orders from the same IP address.' },
+      { id: 'phone', title: 'Block phone', text: 'Block orders from specific phone numbers.' },
+      { id: 'country', title: 'Block countries', text: 'Allow or restrict orders from selected countries.' },
+    ],
+    checks: [
+      {
+        id: 'otp',
+        title: 'OTP verification',
+        text: "Verify the customer's phone with a one-time password.",
+      },
+      { id: 'recaptcha', title: 'Google reCAPTCHA', text: 'Block bots and automated fake orders.' },
+    ],
+    otp: {
+      heading: 'OTP Verification',
+      hint: 'Enter the code we sent to',
+      phone: '+212 6 12 34 56 78',
+      code: ['4', '8', '2', '7'],
+      verified: 'Verified',
+      robot: "I'm not a robot",
+    },
+  },
+
+  operations: {
+    eyebrow: 'After the order',
+    title: 'Every order where you need it',
+    subtitle: 'Orders reach your sheet and your ad platforms the moment they are placed.',
+    rows: [
+      {
+        id: 'sheets',
+        eyebrow: 'Google Sheets sync',
+        title: 'Orders sent to Google Sheets automatically',
+        text: 'Your confirmation team works from a sheet that fills itself, with more control over what goes where.',
+        bullets: [
+          'Auto sync: every new order reaches the sheet in real time',
+          'Sync old orders: import your previous orders in one click',
+          'One sheet per product, created automatically',
+        ],
+        mock: 'sheets',
+      },
+      {
+        id: 'pixels',
+        eyebrow: 'Pixel tracking',
+        title: 'Multiple pixels, product by product',
+        text: 'Track every order on Meta, TikTok, Google, Snapchat and ChatGPT, and decide which pixel fires for which product.',
+        bullets: [
+          'Several pixels on the same platform',
+          'Conversion API (CAPI): server-side events for more reliable tracking',
+          'Pixel trigger by product',
+        ],
+        mock: 'pixels',
+      },
+    ],
+    extras: [
+      {
+        icon: 'whatsapp',
+        title: 'WhatsApp recovery',
+        text: 'Abandoned forms can be recovered on WhatsApp.',
+      },
+      {
+        icon: 'shipping',
+        title: 'Shipping rates',
+        text: 'Set rates by product, by province or by city.',
+      },
+      {
+        icon: 'languages',
+        title: '20+ languages',
+        text: 'Including Arabic, with a right-to-left form.',
+      },
+      {
+        icon: 'payment',
+        title: 'Pay online option',
+        text: 'Offer online payment next to cash on delivery.',
+      },
+    ],
+  },
+
+  sheet: {
+    columns: ['Order #', 'Product', 'Customer', 'Total'],
+    tabs: ['All Orders', 'Hoodie', 'T-Shirt', 'Cap'],
+    rows: [
+      { id: '#10524', product: 'Hoodie', customer: 'Ali Benali', total: '299.00 DH' },
+      { id: '#10523', product: 'T-Shirt', customer: 'Sara El Amrani', total: '199.00 DH' },
+      { id: '#10522', product: 'Cap', customer: 'Youssef Idrissi', total: '149.00 DH' },
+      { id: '#10521', product: 'Hoodie', customer: 'Emily Carter', total: '299.00 DH' },
+      { id: '#10520', product: 'T-Shirt', customer: 'James Miller', total: '199.00 DH' },
+    ],
+  },
+
+  pixels: {
+    platforms: [
+      { name: 'Meta', brand: 'meta' },
+      { name: 'TikTok', brand: 'tiktok' },
+      { name: 'Google', brand: null },
+      { name: 'Snapchat', brand: 'snapchat' },
+      { name: 'ChatGPT', brand: null },
+    ],
+    products: [
+      { name: 'Hoodie', image: 'hoodie', on: [true, true, true, false, true] },
+      { name: 'T-Shirt', image: 'tshirt', on: [true, false, true, true, false] },
+      { name: 'Cap', image: 'cap', on: [false, true, true, false, true] },
+    ],
+  },
+
+  video: {
+    eyebrow: 'Product tour',
+    title: 'See LeadForm in 100 seconds',
+    text: 'The form builder, the offers, the protections and the sync, in one short video.',
+    src: '/assets/videos/leadform-promo.mp4',
+    poster: '/assets/images/leadform/promo-poster.jpg',
+    play: 'Play the product tour',
+    duration: '1:43',
+  },
+
+  steps: {
+    eyebrow: 'Getting started',
+    title: 'Live on your store in four steps',
+    subtitle: 'No code. Everything is set from your Shopify admin.',
+    items: [
+      {
+        chip: 'Shopify App Store',
+        title: 'Install the app',
+        text: 'Add LeadForm from the Shopify App Store. The free plan covers 60 orders a month.',
+      },
+      {
+        chip: 'Drag and drop',
+        title: 'Build your form',
+        text: 'Pick the fields, the layout and the colors. Choose popup or embedded.',
+      },
+      {
+        chip: 'Toggles',
+        title: 'Turn on offers and protection',
+        text: 'Add quantity offers, bundles and upsells, then switch on OTP, reCAPTCHA and blocking rules.',
+      },
+      {
+        chip: 'Real time',
+        title: 'Collect orders',
+        text: 'Orders arrive in Shopify, sync to Google Sheets and fire your pixels.',
+      },
+    ],
+  },
+
+  reviews: {
+    eyebrow: 'Reviews',
+    title: 'Rated 4.9 out of 5 by Shopify merchants',
+    subtitle: '95 reviews on the Shopify App Store from stores that sell cash on delivery.',
+    facts: [
+      { value: '4.9/5', label: 'Shopify App Store rating' },
+      { value: '95', label: 'Merchant reviews' },
+      { value: '20+', label: 'Languages, Arabic RTL included' },
+      { value: '2020', label: 'On the App Store since' },
+    ],
+    merchantsLabel: 'Stores selling with LeadForm',
+    source: 'Read all reviews',
+  },
 
   /**
    * Merchants already selling with LeadForm, shown as a logo row.
@@ -75,232 +319,124 @@ export const leadform = {
     { image: '/assets/images/brand/merchants/parlons-tendance.png', url: 'https://parlons-tendance.shop/', name: 'Parlons Tendance' },
   ],
 
-  /**
-   * Feature sections. Each one gets a full band with copy on one side and a
-   * mockup on the other, alternating sides down the page. `mock` selects which
-   * illustration component renders.
-   */
-  features: [
-    {
-      id: 'order-form',
-      eyebrow: 'One-page checkout',
-      title: 'A COD form customers actually finish',
-      description:
-        'Designed for one-click checkout, LeadForm makes ordering fast and effortless — no Shopify checkout detour, no drop-offs.',
-      points: [
-        'Mobile-first form that loads instantly',
-        'Fully customizable fields and design',
-        'Works on product pages and landing pages',
-      ],
-      result: 'Up to 30% higher conversions',
-      mock: 'form',
-    },
-    {
-      id: 'upsells',
-      eyebrow: 'Upsells & bundles',
-      title: 'Make every order worth more',
-      description:
-        'Quantity offers, bundles and add-ons sit right inside the form, so customers upgrade themselves before they ever hit confirm.',
-      points: [
-        'Volume discounts applied instantly',
-        'Bundle any products into one pack',
-        'Pre and post-purchase offers',
-      ],
-      result: 'Higher average order value, same traffic',
-      mock: 'upsell',
-    },
-    {
-      id: 'sheets',
-      eyebrow: 'Google Sheets sync',
-      title: 'Every order in your sheet, in real time',
-      description:
-        'Orders and abandoned orders land in Google Sheets the moment they happen, ready for your call centre and your delivery partner.',
-      points: [
-        'Live two-way sync, no manual export',
-        'Abandoned orders synced too',
-        'One sheet per store or per market',
-      ],
-      result: 'No copy-paste, no lost orders',
-      mock: 'sheets',
-    },
-    {
-      id: 'pixels',
-      eyebrow: 'Multi-pixel tracking',
-      title: 'Track every order, on every platform',
-      description:
-        'Fire accurate conversion events to Facebook, TikTok and Snapchat straight from the form — without installing three more apps.',
-      points: [
-        'Facebook, TikTok & Snapchat pixels',
-        'Server-side events for accuracy',
-        'Per-market pixel configuration',
-      ],
-      result: 'Ad platforms that finally optimise correctly',
-      mock: 'pixels',
-    },
-    {
-      id: 'recovery',
-      eyebrow: 'WhatsApp recovery',
-      title: 'Bring abandoned orders back',
-      description:
-        'Recover lost leads with WhatsApp reminders and smart follow-ups, triggered automatically the moment a form is abandoned.',
-      points: [
-        'Automatic WhatsApp reminders',
-        'Templates you control per market',
-        'Follow-up sequences that stop on order',
-      ],
-      result: 'Revenue you were already leaving behind',
-      mock: 'recovery',
-    },
-    {
-      id: 'fraud',
-      eyebrow: 'Fraud prevention',
-      title: 'Stop fake orders before they ship',
-      description:
-        'Block fake orders and protect your margin with advanced filters — the difference between a profitable COD store and a pile of returns.',
-      points: [
-        'Block by phone, IP or order limit',
-        'Flag repeat offenders automatically',
-        'Anti-spam rules per market',
-      ],
-      result: 'Fewer failed deliveries, protected margin',
-      mock: 'fraud',
-    },
-  ],
-
   testimonials: [
     {
       name: 'Auconfort',
       country: 'Algeria',
       duration: 'Almost 2 years using the app',
-      metric: 'Flawless for 2 years',
       text: "I've been using LeadForm since I launched my Shopify store, and it's been flawless — fast, stable, and extremely useful. What truly sets it apart is the support. A huge thank you to Samy, who helped me every step of the way, even during his vacation.",
     },
     {
       name: 'Wi Oui',
       country: 'United Kingdom',
       duration: 'Over 2 years using the app',
-      metric: 'Fake orders under control',
       text: "Support team always active and attentive to customer expectations. The IP block option to counter fake orders is available now, it's really great — you have nothing to fear against fake commands.",
     },
     {
       name: 'Urban Avenue',
       country: 'Algeria',
       duration: 'About 1 year using the app',
-      metric: 'Used across several stores',
       text: "La meilleure application LEADFORM COD, que j'utilise pour de nombreuses boutiques. Le support est très réactif : j'ai eu un problème technique avec le code de mon site, l'intervention du support a réglé, modifié et suggéré un nouveau et meilleur thème, gratuitement en plus !",
     },
     {
       name: 'MSMODA',
       country: 'Algeria',
       duration: 'About 1 year using the app',
-      metric: 'Scaled from day one',
       text: "I've been using this app since I started my Shopify store two years ago — amazing app with an amazing support team, it helped me a lot to grow my business. The features are exactly what we needed to scale our operations efficiently.",
     },
     {
       name: 'BASTA TOOLS',
       country: 'Algeria',
       duration: '12 months using the app',
-      metric: 'Set up without a blocker',
       text: 'Application très pratique et fluide. Nous utilisons LeadForm en Algérie pour notre boutique en COD, et cela nous a beaucoup facilité la gestion des commandes et la qualification des clients. Grâce à eux, nous avons pu configurer rapidement sans aucun blocage.',
     },
     {
       name: 'Delivery Uganda',
       country: 'China',
       duration: 'Almost 4 years using the app',
-      metric: '4 years on the app',
       text: 'It works well, good service and quick actions. The app has been reliable and the support team responds quickly to any issues we encounter.',
     },
   ],
 
-  faq: [
-    {
-      q: 'What is LeadForm and how does it work?',
-      a: 'LeadForm is a Shopify app designed for COD stores. It replaces the standard checkout with a high-converting order form that includes upsells, bundles, pixel tracking, and more.',
-    },
-    {
-      q: 'Do I need coding skills to set it up?',
-      a: 'No coding required. LeadForm installs in one click and is fully customizable directly inside your Shopify admin.',
-    },
-    {
-      q: 'Can I integrate LeadForm with other tools?',
-      a: 'Yes. It integrates with Google Sheets, WhatsApp, and supports multi-pixel tracking (Facebook, TikTok, Snapchat, etc.).',
-    },
-    {
-      q: 'Will LeadForm really help me increase sales?',
-      a: 'Yes. Merchants using LeadForm report up to 30% higher conversions and a significant boost in average order value thanks to upsells and abandoned order recovery.',
-    },
-    {
-      q: 'Does LeadForm work on mobile?',
-      a: 'Absolutely. The form is fully optimized for mobile users, ensuring a smooth experience and higher conversions.',
-    },
-    {
-      q: 'How does pricing work?',
-      a: 'We offer flexible pricing plans for every stage of growth. Start with a free trial, then upgrade as your store scales.',
-    },
-    {
-      q: 'Can I cancel anytime?',
-      a: 'Yes. There are no long-term commitments — you can cancel or change your plan at any time.',
-    },
-    {
-      q: 'Do you provide customer support?',
-      a: "Of course. Our support team is available via live chat and email. We're here to listen to your needs and help you get the best results from LeadForm.",
-    },
-    {
-      q: 'Will installing LeadForm change my Shopify checkout or theme?',
-      a: "No. LeadForm adds a one-page order form on your product and landing pages instead of sending customers through Shopify's default checkout, and your theme stays untouched. Every field and the design are customizable from your Shopify admin.",
-    },
-  ],
-
   pricing: {
+    eyebrow: 'Pricing',
+    title: 'Pay for your order volume, not for features',
+    subtitle: 'Every plan carries the same toolkit. Start free and move up when your orders do.',
     note: 'All charges are billed in USD. Recurring and usage-based charges are billed every 30 days.',
-    /** Shared by every plan, so the cards only list what differs. */
+    finder: {
+      label: 'How many COD orders do you take per month?',
+      unit: 'orders / month',
+      result: 'Your plan',
+      max: 1500,
+    },
+    includedTitle: 'On every plan',
     commonFeatures: [
-      'Google Sheets synchronisation',
-      'Upsells & bundles',
-      'WhatsApp abandoned checkouts',
-      'Shipping rates',
-      'Multi-pixels',
-      'Anti-spam fake order protection',
-      '24/7 support',
+      'Upsells, downsells & quantity offers',
+      'Bundles & frequently bought together',
+      'Add-to-unlock progress bar rewards',
+      'OTP, reCAPTCHA, IP & country blocking',
+      'Google Sheets sync & WhatsApp recovery',
+      'Shipping rates & discount codes',
     ],
     plans: [
       {
+        id: 'free',
         name: 'Free',
-        monthly: 'Free',
-        yearly: 'Free',
-        yearlyNote: '',
-        headline: '60 orders / month',
+        monthly: 0,
+        yearly: 0,
+        orders: 60,
+        overage: 0,
+        headline: '60 orders per month',
+        detail: 'Every feature included',
         cta: 'Start free',
         featured: false,
       },
       {
-        name: 'Starter',
-        monthly: '$9.99',
-        yearly: '$99',
-        yearlyNote: 'save 17%',
-        headline: '440 orders / month',
-        cta: 'Start now',
+        id: 'pro',
+        name: 'PRO',
+        monthly: 9.99,
+        yearly: 99.99,
+        orders: 440,
+        overage: 0.05,
+        headline: '440 orders per month',
+        detail: '$0.05 for each additional order',
+        cta: 'Choose PRO',
         featured: false,
       },
       {
+        id: 'unlimited',
         name: 'Unlimited',
-        monthly: '$24.99',
-        yearly: '$249',
-        yearlyNote: 'save 17%',
+        monthly: 24.99,
+        yearly: 249.99,
+        orders: null,
+        overage: 0,
         headline: 'Unlimited orders',
-        cta: 'Start now',
+        detail: 'No per-order charge',
+        cta: 'Choose Unlimited',
         featured: true,
       },
       {
+        id: 'market',
         name: 'Market',
-        monthly: '$99.99',
-        yearly: '$999.99',
-        yearlyNote: 'save 17%',
-        headline: 'Multiple markets',
-        cta: 'Start now',
+        monthly: 99.99,
+        yearly: 999.99,
+        orders: null,
+        overage: 0,
+        headline: 'Unlimited orders',
+        detail: 'Multiple Shopify Markets',
+        cta: 'Choose Market',
         featured: false,
       },
     ],
+    featuredBadge: 'No order limit',
+    yearlySaving: 'save 17%',
+  },
+
+  mcp: {
+    eyebrow: 'New',
+    title: 'Claude MCP',
+    text: 'Customize your form and features via Claude using MCP.',
+    cta: { label: 'Install on Shopify', href: appStoreUrl },
   },
 
   affiliate: {
@@ -312,21 +448,101 @@ export const leadform = {
     cta: 'Join now',
   },
 
+  faq: {
+    eyebrow: 'FAQ',
+    title: 'Frequently asked questions',
+    items: [
+      {
+        q: 'What is LeadForm and how does it work?',
+        a: 'LeadForm is a Shopify app for cash on delivery stores. It adds a COD order form to your product page, as a popup or embedded, so customers place an order in seconds without an account. Offers, upsells, fake order protection, Google Sheets sync and pixel tracking are part of the same app.',
+      },
+      {
+        q: 'Do I need coding skills to set it up?',
+        a: 'No. You install LeadForm from the Shopify App Store and customize the form, the offers and the protections from your Shopify admin.',
+      },
+      {
+        q: 'Will installing LeadForm change my Shopify checkout or theme?',
+        a: "No. LeadForm adds a one-page order form on your product pages instead of sending customers through Shopify's default checkout, and your theme stays untouched.",
+      },
+      {
+        q: 'How does LeadForm stop fake orders?',
+        a: "You can verify the customer's phone with a one-time password, add Google reCAPTCHA against bots, and block orders by IP address, phone number or country.",
+      },
+      {
+        q: 'Which tools does it connect to?',
+        a: 'Orders sync to Google Sheets, abandoned forms can be recovered on WhatsApp, and form events are tracked on Meta, TikTok, Google, Snapchat and ChatGPT pixels.',
+      },
+      {
+        q: 'Will LeadForm help me increase sales?',
+        a: 'LeadForm gives you the tools that raise order value inside the form: quantity offers, bundles, add to unlock, upsells and downsells. Results depend on your store and your offers, so start on the free plan and measure them on your own orders.',
+      },
+      {
+        q: 'How does pricing work?',
+        a: 'There is a free plan with 60 orders per month. PRO is $9.99 per month with 440 orders and $0.05 for each additional order, Unlimited is $24.99 per month, and Market is $99.99 per month with multiple Shopify Markets. Yearly billing saves 17%.',
+      },
+      {
+        q: 'Which languages does the form support?',
+        a: 'The form is available in more than 20 languages, including Arabic with a right-to-left layout.',
+      },
+      {
+        q: 'Do you provide customer support?',
+        a: 'Yes. Our support team answers by live chat inside the app, by email and on WhatsApp.',
+      },
+    ],
+  },
+
+  finalCta: {
+    eyebrow: 'Get started',
+    title: 'Start your business with LeadForm',
+    text: 'Install the app, build your form and take your next cash on delivery order with it. The free plan covers 60 orders a month.',
+    bullets: [
+      'Free plan with 60 orders per month',
+      'No code, set from your Shopify admin',
+      'Support by live chat, email and WhatsApp',
+    ],
+    card: {
+      title: 'LeadForm ‑ COD Form & Upsells',
+      rating: '4.9 out of 5 from 95 reviews',
+      cta: 'Install on Shopify',
+      help: 'Browse the help center',
+      whatsapp: 'Talk to us on WhatsApp',
+    },
+  },
+
   footer: {
     description:
-      'The all-in-one COD order form trusted by thousands of Shopify merchants. Simplify checkout, boost conversions, and scale your business.',
-    product: [
-      { label: 'Features', href: '/leadform#features' },
-      { label: 'Pricing', href: '/leadform#pricing' },
-      { label: 'FAQ', href: '/leadform#faq' },
-      { label: 'Become an affiliate', href: '/leadform#affiliate' },
+      'The all-in-one COD form for Shopify: a 1-click order form, upsells and protection from fake orders.',
+    columns: [
+      {
+        title: 'Product',
+        links: [
+          { label: 'Features', href: '/leadform#features' },
+          { label: 'Fake order protection', href: '/leadform#protection' },
+          { label: 'Pricing', href: '/leadform#pricing' },
+          { label: 'FAQ', href: '/leadform#faq' },
+        ],
+      },
+      {
+        title: 'Resources',
+        links: [
+          { label: 'Help center', href: helpCenterUrl },
+          { label: 'Shopify App Store', href: appStoreUrl },
+          { label: 'Become an affiliate', href: '/leadform#affiliate' },
+        ],
+      },
+      {
+        title: 'Legal',
+        links: [
+          { label: 'Privacy Policy', href: '/leadform/privacy-policy' },
+          { label: 'Terms of Service', href: '/leadform/terms-of-service' },
+          { label: 'Refund Policy', href: '/leadform/refund-policy' },
+        ],
+      },
     ],
-    legal: [
-      { label: 'Privacy Policy', href: '/leadform/privacy-policy' },
-      { label: 'Terms of Service', href: '/leadform/terms-of-service' },
-      { label: 'Refund Policy', href: '/leadform/refund-policy' },
-    ],
+    liveChat: 'Live chat available inside the app',
   },
 } as const;
 
-export type LeadformFeature = (typeof leadform.features)[number];
+export type LeadformRow =
+  | (typeof leadform.features.rows)[number]
+  | (typeof leadform.operations.rows)[number];
