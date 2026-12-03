@@ -17,6 +17,7 @@ import { leadform } from '@/data/leadform';
 import { FeatureRows } from './feature-rows';
 import { ProtectionDemo } from './mocks/otp-mock';
 import { SectionHeading } from './section-heading';
+import { StepsFlow } from './steps-flow';
 
 function Stars({ className = 'size-4' }: { className?: string }) {
   return (
@@ -131,36 +132,30 @@ export function HowItWorks() {
   const { steps } = leadform;
 
   return (
-    <section id="start" className="relative scroll-mt-24 overflow-hidden bg-white py-20 lg:py-28">
+    <section id="start" className="lf-grid-dark relative scroll-mt-24 overflow-hidden py-20 text-white lg:py-28">
       <div
         aria-hidden="true"
-        className="lf-grid-light lf-mask-fade-b pointer-events-none absolute inset-x-0 top-0 h-[520px] opacity-70"
+        className="pointer-events-none absolute inset-x-0 top-1/3 h-[620px] bg-[radial-gradient(48%_55%_at_50%_50%,rgba(124,58,237,0.26),transparent)] blur-2xl"
       />
-      <div className="lf-container relative">
-        <SectionHeading eyebrow={steps.eyebrow} title={steps.title} subtitle={steps.subtitle} />
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute -end-40 -top-20 size-[460px] rounded-full bg-[radial-gradient(closest-side,rgba(229,18,125,0.18),transparent)] blur-2xl"
+      />
 
-        <div className="relative mt-14 lg:mt-20">
-          <div
-            aria-hidden="true"
-            className="absolute inset-x-[12.5%] top-6 hidden border-t-2 border-dashed border-lf-violet/35 lg:block"
-          />
-          <RevealGroup as="ol" className="grid gap-8 md:grid-cols-2 lg:grid-cols-4 lg:gap-6">
-            {steps.items.map((step, index) => (
-              <Reveal key={step.title} as="li" className="relative">
-                <div className="flex items-center gap-4 lg:flex-col lg:items-start">
-                  <span className="relative z-10 inline-flex size-12 shrink-0 items-center justify-center rounded-full bg-lf-night font-lf-title text-[15px] font-bold text-white ring-4 ring-white">
-                    {index + 1}
-                  </span>
-                  <span className="rounded-lg border border-lf-line bg-lf-smoke px-2.5 py-1 font-lf-title text-[12px] font-semibold text-lf-violet-deep">
-                    {step.chip}
-                  </span>
-                </div>
-                <h3 className="mt-5 text-[21px] font-semibold">{step.title}</h3>
-                <p className="mt-3 text-[15px] leading-relaxed text-lf-body">{step.text}</p>
-              </Reveal>
-            ))}
-          </RevealGroup>
-        </div>
+      <div className="lf-container relative">
+        <SectionHeading dark eyebrow={steps.eyebrow} title={steps.title} subtitle={steps.subtitle} />
+
+        <RevealGroup className="mt-14 lg:mt-16">
+          <Reveal>
+            <StepsFlow />
+          </Reveal>
+          <Reveal className="mt-12 flex justify-center lg:mt-14">
+            <a href={steps.cta.href} rel="noopener" className="lf-btn lf-btn-primary">
+              {steps.cta.label}
+              <ArrowRight className="size-4 rtl:rotate-180" />
+            </a>
+          </Reveal>
+        </RevealGroup>
       </div>
     </section>
   );
