@@ -15,11 +15,16 @@ export type App = {
   tag: string;
   portfolioTagline: string;
   icon: string;
+  /** Landing page on this site, once the app has one. */
+  page?: string;
   appStoreUrl: string;
   accent: { from: string; to: string };
   listing: { rating: string; reviews: number; price: string };
   highlights: string[];
 };
+
+/** Where an app's card leads: its landing here, else its App Store listing. */
+export const appHref = (app: App) => app.page ?? app.appStoreUrl;
 
 export const apps: App[] = [
   {
@@ -30,6 +35,7 @@ export const apps: App[] = [
     portfolioTagline:
       'Fully customized COD order form with 10+ apps in one — upsells, pixels, Google Sheets, WhatsApp & more.',
     icon: '/assets/images/apps/leadform-icon.png',
+    page: '/leadform',
     appStoreUrl: 'https://apps.shopify.com/leadform-cod',
     accent: { from: '#A21CAF', to: '#E11D8F' },
     listing: { rating: '4.9', reviews: 95, price: 'Free plan available' },

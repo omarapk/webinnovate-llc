@@ -29,7 +29,7 @@ export default function ContactPage() {
       />
 
       {/* Quote form — the destination of every "Request a quote" CTA. */}
-      <section id="quote" className="scroll-mt-20 border-b border-border bg-muted/40">
+      <section id="quote" className="scroll-mt-24 border-b border-border bg-muted/40">
         <div className="mx-auto max-w-6xl px-4 py-24 sm:px-6 lg:px-8">
           <div className="grid gap-12 lg:grid-cols-[0.85fr_1.15fr] lg:gap-16">
             <RevealGroup>
