@@ -145,18 +145,8 @@
         background-image: radial-gradient(oklch(1 0 0 / 0.11) 1px, transparent 1px);
     }
 
-    /* Soft coloured light source. Colour comes from --glow on the element. */
-    .glow {
-        background: radial-gradient(closest-side, var(--glow, oklch(0 0 0 / 0.15)), transparent);
-        filter: blur(8px);
-    }
-
     .mask-fade-bottom {
         mask-image: linear-gradient(to bottom, black 55%, transparent);
-    }
-
-    .mask-fade-b-soft {
-        mask-image: linear-gradient(to bottom, black 70%, transparent);
     }
 
     /*
@@ -172,17 +162,6 @@
             0 1px 2px oklch(0 0 0 / 0.04),
             0 12px 32px -8px oklch(0 0 0 / 0.12),
             0 32px 64px -24px oklch(0 0 0 / 0.16);
-    }
-
-    /* Small floating info chip that overlaps the mockup. */
-    .chip {
-        @apply flex items-center gap-2.5 rounded-xl border border-border bg-card/90 px-3.5 py-2.5 text-xs font-medium backdrop-blur-md;
-        box-shadow: 0 8px 24px -6px oklch(0 0 0 / 0.18);
-    }
-
-    /* Gradient hairline that runs along the top edge of a card on hover. */
-    .accent-rule {
-        background: linear-gradient(90deg, transparent, var(--accent-from), var(--accent-to), transparent);
     }
 
     /*
@@ -240,65 +219,11 @@
 }
 
 @layer utilities {
-    /* Sideways-scrolling rows (the header menu) without a visible track. */
-    .no-scrollbar {
-        scrollbar-width: none;
-    }
-
-    .no-scrollbar::-webkit-scrollbar {
-        display: none;
-    }
-
-    /* The hero underline draws itself once the headline has landed. Needs
-       pathLength="1" on the path so the dash math is unit-based. */
-    @keyframes draw-line {
-        to { stroke-dashoffset: 0; }
-    }
-
-    .draw-line {
-        stroke-dasharray: 1;
-        stroke-dashoffset: 1;
-        animation: draw-line 0.9s cubic-bezier(0.65, 0, 0.35, 1) 1.1s forwards;
-    }
-
     /* Scroll-reveal start state; Motion animates these to their final values.
        Kept visible when JS is unavailable. */
     .js .reveal {
         opacity: 0;
         transform: translateY(16px);
-    }
-
-    /* Slow drift for the decorative chips around the hero mockup. */
-    @keyframes float-y {
-        0%, 100% { transform: translateY(0); }
-        50%      { transform: translateY(-10px); }
-    }
-
-    .animate-float {
-        animation: float-y 6s ease-in-out infinite;
-    }
-
-    /* Hero orbits. Duration is set per ring so they drift out of sync. */
-    @keyframes orbit {
-        from { transform: rotate(0deg); }
-        to   { transform: rotate(360deg); }
-    }
-
-    .animate-orbit {
-        animation: orbit 60s linear infinite;
-    }
-
-    .animate-orbit-reverse {
-        animation: orbit 60s linear infinite reverse;
-    }
-
-    /* Energy travelling along the hero connectors, towards the core. */
-    @keyframes flow {
-        to { stroke-dashoffset: -100; }
-    }
-
-    .animate-flow {
-        animation: flow 3s linear infinite;
     }
 
     /* Expanding ring behind live-status dots. */
@@ -317,18 +242,8 @@
             transform: none;
         }
 
-        .animate-float,
-        .animate-orbit,
-        .animate-orbit-reverse,
-        .animate-flow,
         .animate-ping-soft {
             animation: none;
-        }
-
-        /* Without the draw animation the underline must simply be there. */
-        .draw-line {
-            animation: none;
-            stroke-dashoffset: 0;
         }
     }
 }

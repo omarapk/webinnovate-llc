@@ -6,7 +6,7 @@ export function AppIllustration({ app }: { app: App }) {
 
   return (
     <div
-      className="relative h-44 overflow-hidden rounded-lg border border-border"
+      className="relative h-48 overflow-hidden rounded-[18px] border border-lf-line"
       style={{ background: `linear-gradient(160deg, ${from}12, ${to}08 55%, transparent)` }}
     >
       <div className="bg-dots pointer-events-none absolute inset-0 opacity-60" aria-hidden="true" />

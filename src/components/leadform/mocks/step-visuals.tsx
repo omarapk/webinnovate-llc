@@ -14,12 +14,11 @@ import type { CSSProperties, ReactNode } from 'react';
 
 import { leadform } from '@/data/leadform';
 
+import type { RailState } from '../step-rail';
 import { PlatformMark, ProductThumb, Toggle, type ProductImage } from './parts';
 
-export type StepVisual = (typeof leadform.steps.items)[number]['visual'];
-
-/** `on`: the step is reached. `current`: it is the one playing. */
-type VisualProps = { on: boolean; current: boolean };
+type VisualName = (typeof leadform.steps.items)[number]['visual'];
+type VisualProps = RailState;
 
 const PANEL = 'rounded-2xl bg-white p-3 shadow-[0_24px_50px_-22px_rgba(0,0,0,0.75)]';
 
@@ -208,41 +207,16 @@ function CollectVisual({ on }: VisualProps) {
   );
 }
 
-const VISUALS: Record<StepVisual, (props: VisualProps) => ReactNode> = {
+const VISUALS: Record<VisualName, (props: VisualProps) => ReactNode> = {
   install: InstallVisual,
   build: BuildVisual,
   switch: SwitchVisual,
   collect: CollectVisual,
 };
 
-const POSE = {
-  idle: 'rotateX(14deg) rotateY(-16deg) scale(0.92)',
-  on: 'rotateX(6deg) rotateY(-8deg) scale(0.97)',
-  current: 'rotateX(0deg) rotateY(0deg) scale(1.03)',
-};
+/** Miniature of what a getting-started step looks like in the app. */
+export function StepVisual({ name, ...state }: VisualProps & { name: VisualName }) {
+  const Visual = VISUALS[name];
 
-/** Miniature of what a step looks like in the app. It lies tilted until its step plays, then faces the visitor. */
-export function StepVisualTile({ visual, on, current }: VisualProps & { visual: StepVisual }) {
-  const Visual = VISUALS[visual];
-
-  return (
-    <div
-      aria-hidden="true"
-      className="relative flex h-[212px] items-center justify-center overflow-hidden rounded-[18px] bg-lf-night-2 px-4 [perspective:900px]"
-    >
-      <div
-        className={`pointer-events-none absolute inset-0 bg-[radial-gradient(85%_75%_at_50%_105%,rgba(229,18,125,0.42),rgba(124,58,237,0.2)_48%,transparent_78%)] transition-opacity duration-700 ${
-          current ? 'opacity-100' : 'opacity-0'
-        }`}
-      />
-      <div
-        className={`relative w-full max-w-[250px] transition-[transform,opacity] duration-700 ease-[cubic-bezier(0.2,0.8,0.2,1)] motion-reduce:!transform-none ${
-          on ? 'opacity-100' : 'opacity-60'
-        }`}
-        style={{ transform: current ? POSE.current : on ? POSE.on : POSE.idle }}
-      >
-        <Visual on={on} current={current} />
-      </div>
-    </div>
-  );
+  return <Visual {...state} />;
 }

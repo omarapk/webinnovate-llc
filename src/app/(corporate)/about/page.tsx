@@ -4,7 +4,7 @@ import Link from 'next/link';
 
 import { PageHeader } from '@/components/page-header';
 import { Reveal, RevealGroup, RevealLink } from '@/components/reveal';
-import { apps } from '@/data/apps';
+import { appHref, apps } from '@/data/apps';
 import { site } from '@/data/site';
 
 export const metadata: Metadata = {
@@ -62,11 +62,11 @@ export default function AboutPage() {
                   LeadForm
                 </Link>
                 ,{' '}
-                <Link className="font-medium text-foreground underline-offset-4 hover:underline" href="/landing-page-builder">
+                <Link className="font-medium text-foreground underline-offset-4 hover:underline" href="https://apps.shopify.com/webi-landing-page-builder-cod" rel="noopener">
                   AI Landing Page Builder
                 </Link>{' '}
                 and{' '}
-                <Link className="font-medium text-foreground underline-offset-4 hover:underline" href="/ordersheet">
+                <Link className="font-medium text-foreground underline-offset-4 hover:underline" href="https://apps.shopify.com/ordersheet-auto-order-sync" rel="noopener">
                   OrderSheet
                 </Link>{' '}
                 — used by merchants in 20+ countries. Those live products are our references.
@@ -118,7 +118,7 @@ export default function AboutPage() {
             {apps.map((app) => (
               <RevealLink
                 key={app.slug}
-                href={`/${app.slug}`}
+                href={appHref(app)}
                 className="group flex flex-col rounded-xl border border-border bg-card p-6 transition-all hover:border-foreground/20 hover:shadow-sm"
               >
                 <Image
