@@ -1,3 +1,4 @@
+import { Plug } from 'lucide-react';
 import Image from 'next/image';
 
 export type ProductImage = 'hoodie' | 'tshirt' | 'cap' | 'beanie';
@@ -43,13 +44,15 @@ export function Toggle({ on, dark = false }: { on: boolean; dark?: boolean }) {
   );
 }
 
-/** Third-party logo from `public/assets/images/brands`, or a monogram when we ship none. */
+/**
+ * Third-party logo. `brand` is a file name in `public/assets/images/brands`
+ * or an absolute path; without one, a neutral plug tile stands in rather
+ * than a made-up mark.
+ */
 export function PlatformMark({
-  name,
   brand,
   className = 'size-4',
 }: {
-  name: string;
   brand: string | null;
   className?: string;
 }) {
@@ -57,22 +60,24 @@ export function PlatformMark({
     return (
       <span
         aria-hidden="true"
-        className={`inline-flex items-center justify-center rounded-[5px] bg-lf-ink font-lf-title text-[9px] font-bold text-white ${className}`}
+        className={`inline-flex items-center justify-center rounded-[6px] bg-lf-tint-2 text-lf-violet-deep ${className}`}
       >
-        {name.charAt(0)}
+        <Plug className="size-[62%]" strokeWidth={2.2} />
       </span>
     );
   }
 
+  const local = brand.startsWith('/');
+
   return (
     <Image
-      src={`/assets/images/brands/${brand}.svg`}
+      src={local ? brand : `/assets/images/brands/${brand}`}
       alt=""
       aria-hidden="true"
-      width={20}
-      height={20}
-      unoptimized
-      className={className}
+      width={40}
+      height={40}
+      unoptimized={!local}
+      className={`object-contain ${local ? 'rounded-[6px]' : ''} ${className}`}
     />
   );
 }

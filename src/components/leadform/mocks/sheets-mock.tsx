@@ -36,7 +36,7 @@ export function SheetsMock() {
       >
         <div className="overflow-hidden rounded-[27px]" aria-hidden="true">
           <div className="flex items-center gap-3 border-b border-lf-line px-5 py-3.5">
-            <PlatformMark name="Google Sheets" brand="googlesheets" className="size-6" />
+            <PlatformMark brand="googlesheets.svg" className="size-6" />
             <span className="font-lf-title text-[15px] font-semibold text-lf-ink">Google Sheets</span>
             <span className="ms-auto inline-flex items-center gap-1.5 rounded-full border border-lf-ok/25 bg-lf-ok/10 px-2.5 py-1 font-lf-title text-[10.5px] font-semibold text-lf-ok">
               <span className="size-1.5 animate-lf-blink rounded-full bg-lf-ok" />
@@ -102,7 +102,7 @@ export function SheetsMock() {
           >
             <Image src={leadform.icon} alt="" width={28} height={28} className="size-7 rounded-lg" />
             <ArrowRight className="size-3.5 text-lf-muted rtl:rotate-180" />
-            <PlatformMark name="Google Sheets" brand="googlesheets" className="size-6" />
+            <PlatformMark brand="googlesheets.svg" className="size-6" />
             <span key={newest.order} className="animate-lf-pop font-lf-title text-[11.5px] font-semibold text-lf-ink">
               {newest.id} synced
             </span>

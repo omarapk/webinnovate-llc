@@ -80,20 +80,24 @@ export const leadform = {
     crossSell: { name: 'Cap', price: '$14.99', was: '$19.99' },
   },
 
+  /**
+   * `brand` is a file in `public/assets/images/brands`, or an absolute path
+   * for a logo kept elsewhere. Leave it null when we ship no logo.
+   */
   integrations: {
     label: 'Works with the tools your store already runs',
     items: [
-      { name: 'Shopify', brand: 'shopify' },
-      { name: 'Google Sheets', brand: 'googlesheets' },
-      { name: 'WhatsApp', brand: 'whatsapp' },
-      { name: 'Meta Pixel', brand: 'meta' },
-      { name: 'TikTok', brand: 'tiktok' },
-      { name: 'Snapchat', brand: 'snapchat' },
-      { name: 'Google', brand: null },
-      { name: 'ChatGPT', brand: null },
-      { name: 'Claude', brand: null },
+      { name: 'Shopify', brand: 'shopify.svg' },
+      { name: 'Google Sheets', brand: 'googlesheets.svg' },
+      { name: 'WhatsApp', brand: 'whatsapp.svg' },
+      { name: 'Meta Pixel', brand: 'meta.svg' },
+      { name: 'TikTok', brand: 'tiktok.svg' },
+      { name: 'Snapchat', brand: 'snapchat.png' },
+      { name: 'Google Ads', brand: 'googleads.png' },
+      { name: 'ChatGPT', brand: 'chatgpt.png' },
+      { name: 'Claude', brand: 'claude.png' },
       { name: 'FlashManager', brand: null },
-      { name: 'WEBI AI Landing Page Builder', brand: null },
+      { name: 'WEBI AI Landing Page Builder', brand: '/assets/images/apps/lpb-icon.png' },
     ],
   },
 
@@ -241,11 +245,11 @@ export const leadform = {
 
   pixels: {
     platforms: [
-      { name: 'Meta', brand: 'meta' },
-      { name: 'TikTok', brand: 'tiktok' },
-      { name: 'Google', brand: null },
-      { name: 'Snapchat', brand: 'snapchat' },
-      { name: 'ChatGPT', brand: null },
+      { name: 'Meta', brand: 'meta.svg' },
+      { name: 'TikTok', brand: 'tiktok.svg' },
+      { name: 'Google', brand: 'googleads.png' },
+      { name: 'Snapchat', brand: 'snapchat.png' },
+      { name: 'ChatGPT', brand: 'chatgpt.png' },
     ],
     products: [
       { name: 'Hoodie', image: 'hoodie', on: [true, true, true, false, true] },

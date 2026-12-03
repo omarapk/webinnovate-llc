@@ -307,7 +307,7 @@ export function HeroPhone() {
             <div className="flex animate-lf-float items-center gap-3 rounded-full border border-lf-lilac/30 bg-lf-night-3/90 py-2 pe-4 ps-2 shadow-[0_30px_60px_-20px_rgba(0,0,0,0.8),0_0_30px_-8px_rgba(201,173,255,0.5)] backdrop-blur [animation-duration:6s]">
               <span className="relative inline-flex size-9 items-center justify-center rounded-full bg-white">
                 <span className="absolute inset-0 animate-lf-pulse-ring rounded-full border-2 border-lf-lilac/70" />
-                <PlatformMark name="Google Sheets" brand="googlesheets" className="size-[18px]" />
+                <PlatformMark brand="googlesheets.svg" className="size-[18px]" />
               </span>
               <div className="leading-tight">
                 <div className="text-[10.5px] font-semibold uppercase tracking-wider text-lf-lilac">
