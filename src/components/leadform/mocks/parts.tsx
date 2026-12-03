@@ -26,16 +26,20 @@ export function ProductThumb({
   );
 }
 
-/** Decorative switch; `dark` is for use on the night bands. */
-export function Toggle({ on, dark = false }: { on: boolean; dark?: boolean }) {
+/** Decorative switch; `dark` is for use on the night bands, `delay` staggers a group. */
+export function Toggle({ on, dark = false, delay = 0 }: { on: boolean; dark?: boolean; delay?: number }) {
+  const style = delay ? { transitionDelay: `${delay}ms` } : undefined;
+
   return (
     <span
       aria-hidden="true"
+      style={style}
       className={`relative inline-flex h-[18px] w-8 shrink-0 rounded-full transition-colors duration-500 ${
         on ? 'lf-bg-gradient' : dark ? 'bg-white/15' : 'bg-lf-ink/15'
       }`}
     >
       <span
+        style={style}
         className={`absolute top-[2px] size-[14px] rounded-full bg-white shadow-sm transition-all duration-500 ${
           on ? 'start-[16px]' : 'start-[2px]'
         }`}

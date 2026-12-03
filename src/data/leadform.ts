@@ -272,23 +272,28 @@ export const leadform = {
     eyebrow: 'Getting started',
     title: 'Live on your store in four steps',
     subtitle: 'No code. Everything is set from your Shopify admin.',
+    cta: { label: 'Install on Shopify', href: appStoreUrl },
     items: [
       {
+        visual: 'install',
         chip: 'Shopify App Store',
         title: 'Install the app',
         text: 'Add LeadForm from the Shopify App Store. The free plan covers 60 orders a month.',
       },
       {
+        visual: 'build',
         chip: 'Drag and drop',
         title: 'Build your form',
         text: 'Pick the fields, the layout and the colors. Choose popup or embedded.',
       },
       {
+        visual: 'switch',
         chip: 'Toggles',
         title: 'Turn on offers and protection',
         text: 'Add quantity offers, bundles and upsells, then switch on OTP, reCAPTCHA and blocking rules.',
       },
       {
+        visual: 'collect',
         chip: 'Real time',
         title: 'Collect orders',
         text: 'Orders arrive in Shopify, sync to Google Sheets and fire your pixels.',
