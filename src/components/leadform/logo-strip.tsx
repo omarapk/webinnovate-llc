@@ -10,7 +10,7 @@ function Chip({ item, hidden }: { item: Item; hidden: boolean }) {
       aria-hidden={hidden || undefined}
       className="inline-flex h-11 shrink-0 items-center gap-2.5 rounded-full border border-lf-line bg-white px-4 font-lf-title text-[13.5px] font-semibold text-lf-ink shadow-[0_1px_2px_rgba(22,11,48,0.04)]"
     >
-      <PlatformMark name={item.name} brand={item.brand} className="size-5" />
+      <PlatformMark brand={item.brand} className="size-6" />
       {item.name}
     </li>
   );

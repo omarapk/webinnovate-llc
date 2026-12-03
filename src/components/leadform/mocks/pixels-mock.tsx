@@ -36,7 +36,7 @@ export function PixelsMock() {
                     : 'border-lf-line bg-white'
                 }`}
               >
-                <PlatformMark name={platform.name} brand={platform.brand} className="size-6" />
+                <PlatformMark brand={platform.brand} className="size-6" />
                 <span className="font-lf-title text-[10.5px] font-bold text-lf-ink sm:text-[12px]">
                   {platform.name}
                 </span>
